@@ -1,0 +1,14 @@
+{% extends "chatbot/base_medical.html" %}
+{% load socialaccount %}
+{% block title %}Sign in{% endblock %}
+{% block content %}
+<section class="hero"><div><div class="eyebrow">Welcome back</div><h1>Continue your care journey.</h1><p>Sign in to keep your consultations and health information together in one private space.</p></div><div class="card soft"><h2>Private by design</h2><p class="muted">Your consultation history is protected by your account. Never share your password.</p></div></section>
+<form method="post" class="card form-card">{% csrf_token %}{{ form.as_p }}<button type="submit">Sign in with username</button></form>
+<div class="card">
+  <p>Or continue with:</p>
+  <a href="{% provider_login_url 'google' %}"><button type="button">Continue with Google</button></a>
+  <a href="{% provider_login_url 'microsoft' %}"><button type="button">Continue with Microsoft</button></a>
+  <a href="{% provider_login_url 'apple' %}"><button type="button">Continue with Apple</button></a>
+</div>
+<p>New here? <a href="{% url 'chatbot:signup' %}">Create an account</a>.</p>
+{% endblock %}

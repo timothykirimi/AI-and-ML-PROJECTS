@@ -1,0 +1,36 @@
+Selected model: Naive Bayes
+Test metrics: {
+  "accuracy": 0.9245283018867925,
+  "precision_macro": 0.9342302899121081,
+  "recall_macro": 0.9269480519480521,
+  "f1_macro": 0.9252918048583681
+}
+
+                                 precision    recall  f1-score   support
+
+                        allergy       1.00      1.00      1.00         7
+                      arthritis       0.88      1.00      0.93         7
+               bronchial asthma       0.73      1.00      0.84         8
+           cervical spondylosis       1.00      1.00      1.00         7
+                    chicken pox       0.71      0.62      0.67         8
+                    common cold       1.00      1.00      1.00         7
+                         dengue       0.83      0.62      0.71         8
+                       diabetes       0.86      0.86      0.86         7
+                  drug reaction       1.00      0.71      0.83         7
+               fungal infection       1.00      1.00      1.00         7
+gastroesophageal reflux disease       1.00      1.00      1.00         7
+                   hypertension       0.80      1.00      0.89         8
+                       impetigo       1.00      1.00      1.00         7
+                       jaundice       0.86      1.00      0.92         6
+                        malaria       0.89      1.00      0.94         8
+                       migraine       1.00      1.00      1.00         7
+           peptic ulcer disease       1.00      1.00      1.00         7
+                      pneumonia       1.00      0.86      0.92         7
+                      psoriasis       1.00      1.00      1.00         8
+                        typhoid       1.00      0.71      0.83         7
+        urinary tract infection       1.00      1.00      1.00         7
+                 varicose veins       1.00      1.00      1.00         7
+
+                       accuracy                           0.92       159
+                      macro avg       0.93      0.93      0.93       159
+                   weighted avg       0.93      0.92      0.92       159

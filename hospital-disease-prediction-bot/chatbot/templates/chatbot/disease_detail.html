@@ -1,0 +1,10 @@
+{% extends "chatbot/base_medical.html" %}
+{% block title %}{{ disease.name }}{% endblock %}
+{% block content %}
+<h1>{{ disease.name }}</h1>
+<div class="card">{{ disease.description|linebreaks }}</div>
+{% if disease.common_symptoms.exists %}<div class="card"><h3>Common symptoms</h3><ul>{% for s in disease.common_symptoms.all %}<li>{{ s.name }}</li>{% endfor %}</ul></div>{% endif %}
+{% if disease.preventive_info %}<div class="card"><h3>Prevention</h3>{{ disease.preventive_info|linebreaks }}</div>{% endif %}
+{% if disease.guidance %}<div class="card"><h3>General guidance</h3>{{ disease.guidance|linebreaks }}</div>{% endif %}
+<p class="muted">Source: {{ disease.source|default:"not recorded" }}. Please see a healthcare professional for assessment.</p>
+{% endblock %}

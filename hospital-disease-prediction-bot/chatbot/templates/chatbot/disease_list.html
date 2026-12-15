@@ -1,0 +1,7 @@
+{% extends "chatbot/base_medical.html" %}
+{% block title %}Disease information{% endblock %}
+{% block content %}
+<h1>Disease information</h1>
+{% for d in diseases %}<div class="card"><a href="{% url 'chatbot:disease_detail' d.id %}">{{ d.name }}</a></div>
+{% empty %}<p>No reviewed disease information is available yet.</p>{% endfor %}
+{% endblock %}

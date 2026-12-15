@@ -1,0 +1,38 @@
+{
+  "dataset": "gretelai/symptom_to_diagnosis",
+  "url": "https://huggingface.co/datasets/gretelai/symptom_to_diagnosis",
+  "licence": "NOT STATED - check the dataset card",
+  "description": "",
+  "splits": [
+    "train",
+    "test"
+  ],
+  "raw_records": 1065,
+  "cleaned_records": 1060,
+  "classes": 22,
+  "class_counts": {
+    "impetigo": 50,
+    "arthritis": 50,
+    "dengue": 50,
+    "malaria": 50,
+    "allergy": 50,
+    "varicose veins": 50,
+    "hypertension": 50,
+    "psoriasis": 50,
+    "diabetes": 50,
+    "chicken pox": 50,
+    "cervical spondylosis": 49,
+    "common cold": 49,
+    "bronchial asthma": 49,
+    "gastroesophageal reflux disease": 49,
+    "urinary tract infection": 48,
+    "drug reaction": 48,
+    "fungal infection": 48,
+    "pneumonia": 47,
+    "typhoid": 47,
+    "peptic ulcer disease": 47,
+    "migraine": 42,
+    "jaundice": 37
+  },
+  "TODO": "Record: synthetic vs real data, collection method, limitations (plan 4.1)"
+}

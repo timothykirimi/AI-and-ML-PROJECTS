@@ -1,0 +1,15 @@
+{% extends "chatbot/base_medical.html" %}
+{% block title %}Consultation history{% endblock %}
+{% block content %}
+<h1>Consultation history</h1>
+{% for s in sessions %}
+<div class="card">
+  <a href="{% url 'chatbot:consultation_detail' s.id %}"><strong>{{ s.title }}</strong></a>
+  <div class="muted">{{ s.started_at|date:"j M Y, H:i" }} · {{ s.get_status_display }}</div>
+  {% if s.symptoms %}<div>Symptoms: {{ s.symptoms|join:", " }}</div>{% endif %}
+  {% for p in s.predictions.all|slice:":1" %}
+    <div>Possible conditions: {% for c in p.predicted_conditions %}{{ c.disease }}{% if not forloop.last %}, {% endif %}{% endfor %}</div>
+  {% endfor %}
+</div>
+{% empty %}<p>No consultations yet. <a href="{% url 'chatbot:new_session' %}">Start one</a>.</p>{% endfor %}
+{% endblock %}

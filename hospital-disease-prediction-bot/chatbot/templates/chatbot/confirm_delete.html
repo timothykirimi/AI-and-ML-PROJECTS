@@ -1,0 +1,3 @@
+{% extends "chatbot/base_medical.html" %}
+{% block title %}Delete consultation{% endblock %}
+{% block content %}<h1>Delete consultation?</h1><form method="post">{% csrf_token %}<button type="submit">Delete</button> <a href="{% url 'chatbot:session' session.id %}">Cancel</a></form>{% endblock %}

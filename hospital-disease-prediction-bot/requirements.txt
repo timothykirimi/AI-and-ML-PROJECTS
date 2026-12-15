@@ -1,0 +1,8 @@
+Django==4.2.16
+django-allauth==65.23.1
+gunicorn
+joblib==1.6.0
+numpy==2.5.1
+requests==2.34.2
+scikit-learn==1.9.1
+whitenoise==6.7.0

@@ -1,0 +1,24 @@
+{% extends "chatbot/base_medical.html" %}
+{% block title %}Consultation{% endblock %}
+{% block content %}
+<h1>{{ session.title }}</h1>
+<div class="card">
+  <div class="muted">{{ session.started_at|date:"j M Y, H:i" }} · {{ session.get_status_display }}</div>
+  <p><strong>Reported symptoms:</strong> {{ session.symptoms|join:", "|default:"-" }}<br>
+  <strong>Duration:</strong> {{ session.duration|default:"-" }}<br>
+  <strong>Severity:</strong> {{ session.severity|default:"-" }}</p>
+</div>
+{% for p in predictions %}
+<div class="card"><h3>Possible conditions (not a diagnosis)</h3>
+  <p><strong>Information you submitted:</strong><br>
+    Symptoms: {{ p.assessment.symptoms|join:", "|default:"-" }}<br>
+    Duration: {{ p.assessment.duration|default:"-" }}<br>
+    Severity: {{ p.assessment.severity|default:"-" }}{% if p.assessment.additional_info %}<br>Additional details: {{ p.assessment.additional_info }}{% endif %}
+  </p>
+  <ol>{% for c in p.predicted_conditions %}<li>{{ c.disease }}</li>{% endfor %}</ol>
+  <div class="muted">Model version {{ p.model_version }} · {{ p.created_at|date:"j M Y, H:i" }}</div>
+</div>
+{% endfor %}
+<h3>Conversation</h3>
+{% for m in messages %}<div class="card"><strong>{{ m.get_sender_display }}:</strong> {{ m.content|linebreaksbr }}</div>{% endfor %}
+{% endblock %}

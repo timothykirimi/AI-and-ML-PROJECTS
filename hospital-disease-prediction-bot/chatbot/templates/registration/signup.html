@@ -1,0 +1,14 @@
+{% extends "chatbot/base_medical.html" %}
+{% load socialaccount %}
+{% block title %}Create account{% endblock %}
+{% block content %}
+<section class="hero"><div><div class="eyebrow">Get started</div><h1>Create your private care space.</h1><p>Save your consultation history and return to it whenever you need a clear next step.</p></div><div class="card soft"><h2>What you get</h2><p class="muted">Guided conversations, saved summaries, and reviewed health information in one place.</p></div></section>
+<form method="post" class="card form-card">{% csrf_token %}{{ form.as_p }}<button type="submit">Create account</button></form>
+<div class="card">
+  <p>Or create an account with:</p>
+  <a href="{% provider_login_url 'google' %}"><button type="button">Sign up with Google</button></a>
+  <a href="{% provider_login_url 'microsoft' %}"><button type="button">Sign up with Microsoft</button></a>
+  <a href="{% provider_login_url 'apple' %}"><button type="button">Sign up with Apple</button></a>
+</div>
+<p>Already registered? <a href="{% url 'account_login' %}">Sign in</a>.</p>
+{% endblock %}
