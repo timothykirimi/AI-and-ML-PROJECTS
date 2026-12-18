@@ -49,10 +49,12 @@ Use HTTPS in production, as stated in the proposal's ethical considerations.
 
 Render hosts the FastAPI backend; it does not build or distribute Flutter
 Android, iOS, Windows, or macOS apps. The `render.yaml` Blueprint creates the
-API service. In Render, choose **New → Blueprint**, connect this repository, and
-provide `DATABASE_URL` when prompted. Create a Render PostgreSQL database and
-use its **internal database URL** for this value; do not rely on the local
-SQLite database for a deployed service. Render generates `SECRET_KEY`.
+API service. In Render, choose **New → Blueprint**, connect this repository,
+and set Blueprint Path to `smart-expense-tracker/render.yaml`. Its service
+`rootDir` is relative to the repository root. Provide `DATABASE_URL` when
+prompted. Create a Render PostgreSQL database and use its **internal database
+URL** for this value; do not rely on the local SQLite database for a deployed
+service. Render generates `SECRET_KEY`.
 
 After deployment, check `https://<your-api-service>.onrender.com/health`.
 Add payment credentials as Render environment variables if needed. Set
