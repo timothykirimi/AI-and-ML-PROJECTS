@@ -1,0 +1,16 @@
+{
+  "python.defaultInterpreterPath": "${workspaceFolder}/backend/.venv/bin/python",
+  "python.testing.pytestEnabled": true,
+  "python.testing.pytestArgs": [
+    "backend"
+  ],
+  "editor.formatOnSave": true,
+  "[dart]": {
+    "editor.rulers": [
+      100
+    ]
+  },
+  "python-envs.defaultEnvManager": "ms-python.python:system",
+  "cmake.sourceDirectory": "C:/Users/timot/OneDrive/Scans/smart-expense-tracker/mobile/linux",
+  "python.terminal.useEnvFile": true
+}
