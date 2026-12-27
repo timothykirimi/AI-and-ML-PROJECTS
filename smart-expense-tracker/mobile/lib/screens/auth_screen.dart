@@ -36,11 +36,6 @@ class _AuthScreenState extends State<AuthScreen> {
     if (mounted) setState(() => _error = err);
   }
 
-  Future<void> _socialSignIn(String provider) async {
-    final err = await context.read<AppState>().socialSignIn(provider);
-    if (mounted) setState(() => _error = err);
-  }
-
   @override
   Widget build(BuildContext context) {
     final loading = context.watch<AppState>().loading;
@@ -142,22 +137,6 @@ class _AuthScreenState extends State<AuthScreen> {
                     ),
                   ),
                   const SizedBox(height: 12),
-                  const Row(children: [
-                    Expanded(child: Divider()),
-                    Padding(
-                      padding: EdgeInsets.symmetric(horizontal: 12),
-                      child: Text('or continue with'),
-                    ),
-                    Expanded(child: Divider()),
-                  ]),
-                  const SizedBox(height: 12),
-                  _socialButton(
-                      'Google', Icons.g_mobiledata, 'google', loading),
-                  const SizedBox(height: 8),
-                  _socialButton(
-                      'Microsoft', Icons.window, 'microsoft', loading),
-                  const SizedBox(height: 8),
-                  _socialButton('Apple', Icons.apple, 'apple', loading),
                   TextButton(
                     onPressed: () => setState(() {
                       _register = !_register;
@@ -172,18 +151,6 @@ class _AuthScreenState extends State<AuthScreen> {
             ),
           ),
         ),
-      ),
-    );
-  }
-
-  Widget _socialButton(
-      String label, IconData icon, String provider, bool loading) {
-    return SizedBox(
-      width: double.infinity,
-      child: OutlinedButton.icon(
-        onPressed: loading ? null : () => _socialSignIn(provider),
-        icon: Icon(icon),
-        label: Text('Continue with $label'),
       ),
     );
   }
