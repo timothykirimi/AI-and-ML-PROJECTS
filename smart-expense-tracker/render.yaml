@@ -15,7 +15,7 @@ services:
       - key: SECRET_KEY
         generateValue: true
   - type: web
-    name: smart-expense-tracker-web
+    name: smart-expense-tracker-flutter-web
     runtime: static
     rootDir: smart-expense-tracker/mobile
     buildCommand: |
