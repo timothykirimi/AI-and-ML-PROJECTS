@@ -14,3 +14,13 @@ services:
         sync: false
       - key: SECRET_KEY
         generateValue: true
+  - type: web
+    name: smart-expense-tracker-web
+    runtime: static
+    rootDir: smart-expense-tracker/mobile
+    buildCommand: |
+      git clone --depth 1 --branch 3.44.4 https://github.com/flutter/flutter.git "$HOME/flutter"
+      export PATH="$HOME/flutter/bin:$PATH"
+      flutter pub get
+      flutter build web --release --dart-define=API_URL=https://smart-expense-tracker-api-je1y.onrender.com
+    staticPublishPath: build/web
